@@ -83,6 +83,9 @@ Version is tracked in `package.json` and documented in the README Change History
 
 ## Change History
 
+### v1.8.0 — 2026-05-03
+- `feature` CCD refactoring: `checkAndHandleServiceUnavailable`, `attemptButtonClick`, `recordActivation` closure; `activateAllCoupons` −75 lines
+
 ### v1.7.0 — 2026-05-03
 - `feature` All magic numbers and strings extracted as named constants (~30 constants)
 
