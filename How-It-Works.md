@@ -66,3 +66,16 @@ Screenshots are taken in three error states:
 | Unhandled fatal exception | `fatal` |
 
 Because the browser runs minimized, the window is briefly restored to normal state before the screenshot is captured and minimized again immediately after. This causes a brief visual flash — see [Known Issues](Troubleshooting#known-issues).
+
+## Notifications
+
+After each run, a Windows toast notification is shown via PowerShell WinRT — no extra dependencies required. The app registers itself under `HKCU\SOFTWARE\Classes\AppUserModelId\PaybackCouponActivation` on first run.
+
+| Event | Type | Behaviour |
+|---|---|---|
+| Coupons activated | Auto-dismiss toast | Disappears after ~7s, stays in Action Center |
+| No inactive coupons found | Auto-dismiss toast | Disappears after ~7s, stays in Action Center |
+| Login required | Persistent alarm toast | Stays on screen with OK button until dismissed |
+| Coupon page failed to load | Persistent alarm toast | Stays on screen with OK button until dismissed |
+| Remaining coupons after loop | Persistent alarm toast | Stays on screen with OK button until dismissed |
+| Fatal exception | Persistent alarm toast | Stays on screen with OK button until dismissed |

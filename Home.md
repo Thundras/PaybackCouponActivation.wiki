@@ -28,4 +28,4 @@ node payback.js
 
 ## Current Version
 
-**v1.2.0** — See [Development](Development) for full change history.
+**v1.3.0** — See [Development](Development) for full change history.

@@ -21,6 +21,7 @@ All logic lives in a single file `payback.js` as one async IIFE. Functions are g
 | `closeServiceUnavailableDialog` | Closes the dialog by clicking the close button |
 | `recoverPage` | Reloads the page and re-runs the scroll pass |
 | `activateAllCoupons` | Main activation loop |
+| `showWindowsToast` | Windows toast notification via PowerShell WinRT (auto-dismiss or persistent alarm) |
 
 ## Dependencies
 
@@ -55,6 +56,9 @@ This project uses [Semantic Versioning](https://semver.org/):
 Version is tracked in `package.json` and documented in the README Change History.
 
 ## Change History
+
+### v1.3.0 — 2026-05-03
+- `feature` Windows toast notifications — success/no coupons: auto-dismiss; errors: persistent alarm toast with OK button (stays until dismissed)
 
 ### v1.2.0 — 2026-05-03
 - `feature` Lock file (`payback.lock`) to prevent concurrent AUTO instances
