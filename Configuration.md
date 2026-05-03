@@ -6,6 +6,9 @@
 |---|---|---|
 | AUTO | `node payback.js` | Normal operation — activates all coupons, browser stays minimized |
 | LOGIN | `node payback.js --login` | Manual login — browser stays visible for user interaction |
+| DRY-RUN | `node payback.js --dry-run` | Count inactive coupons without activating — shows result as toast notification |
+
+> **Dry-run note:** Still loads the full coupon page. Do not run repeatedly in quick succession.
 
 ## File Paths
 
@@ -18,44 +21,30 @@
 
 ## Background Execution
 
-The script is launched silently (no visible console window) via `run_hidden.vbs`:
+The script is launched silently (no visible console window) via `run_hidden.vbs`.
+The launcher derives the project directory from its own file path — no hardcoded paths:
 
 ```vbscript
-Set WshShell = CreateObject("WScript.Shell")
-WshShell.Run "cmd /c cd /d C:\Users\iphar\Documents\PaybackCouponActivation && ""C:\Program Files\nodejs\node.exe"" payback.js", 0, False
+Set fso = CreateObject("Scripting.FileSystemObject")
+Set shell = CreateObject("WScript.Shell")
+projectDir = fso.GetParentFolderName(WScript.ScriptFullName)
+shell.Run "cmd /c cd /d """ & projectDir & """ && node payback.js", 0, False
 ```
-
-The `0` parameter hides the window. `False` means the launcher does not wait for the script to finish.
 
 ## Windows Task Scheduler
 
-The recommended setup runs the script twice daily. Create the tasks once from an elevated command prompt:
+Run `setup.ps1` once from the project folder to create the scheduled task:
 
-**01:00**
-```cmd
-schtasks /create ^
- /tn "PaybackCoupons_01" ^
- /tr "wscript.exe \"C:\Users\iphar\Documents\PaybackCouponActivation\run_hidden.vbs\"" ^
- /sc daily ^
- /st 01:00 ^
- /ru "%USERNAME%" ^
- /f
+```powershell
+.\setup.ps1
 ```
 
-**13:00**
-```cmd
-schtasks /create ^
- /tn "PaybackCoupons_13" ^
- /tr "wscript.exe \"C:\Users\iphar\Documents\PaybackCouponActivation\run_hidden.vbs\"" ^
- /sc daily ^
- /st 13:00 ^
- /ru "%USERNAME%" ^
- /f
-```
+This creates one task (`PaybackCoupons`) with two daily triggers (01:00 and 13:00).
+The working directory is set automatically — no manual path editing required.
 
 **Trigger a manual test run:**
 ```cmd
-schtasks /run /tn "PaybackCoupons_13"
+schtasks /run /tn "PaybackCoupons"
 ```
 
 ## Why Twice Daily?
