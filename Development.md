@@ -57,6 +57,10 @@ Version is tracked in `package.json` and documented in the README Change History
 
 ## Change History
 
+### v1.4.0 — 2026-05-03
+- `feature` Mid-run session expiry detection — login page check at `noProgressStreak` and recovery failure, triggers persistent toast
+- `feature` Scroll timeout — `scrollToLoadAllCoupons` aborts after 90s
+
 ### v1.3.0 — 2026-05-03
 - `feature` Windows toast notifications — success/no coupons: auto-dismiss; errors: persistent alarm toast with OK button (stays until dismissed)
 

@@ -40,6 +40,7 @@ The loop exits when one of these conditions is met:
 | Service unavailable dialog | PAYBACK reports the service is down |
 | Login page detected after reload | Session expired mid-run |
 | `safetyCounter >= 500` | Hard limit as last-resort infinite-loop guard |
+| Login page detected at `noProgressStreak` | Session expired mid-run — persistent toast shown |
 
 ### Rate Limit Detection
 
