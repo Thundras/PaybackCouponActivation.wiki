@@ -83,6 +83,10 @@ Version is tracked in `package.json` and documented in the README Change History
 
 ## Change History
 
+### v1.6.0 — 2026-05-03
+- `feature` `run_hidden.vbs` path-independent via `WScript.ScriptFullName`
+- `feature` `setup.ps1` creates Task Scheduler tasks without hardcoded paths
+
 ### v1.5.0 — 2026-05-03
 - `feature` Dry-run mode (`--dry-run`) — counts inactive coupons, shows toast, no activation
 - `feature` Playwright version pinned to `1.58.2`
